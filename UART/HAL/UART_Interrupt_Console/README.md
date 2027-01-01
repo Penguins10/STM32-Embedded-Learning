@@ -50,6 +50,6 @@ Unknown command, press h for menu options
 
 ## Comparison to Polling mode
 
-Using HAL_UART_Receive_IT receives the key inputs in the background. Unlike the polling version when waiting for a command it does'nt block the cpu. Instead it is running in the background waiting for a command. Due to this the main loop can keep on running which is why the LED can keep on blinking even when receiving a new command. HAL_UART_Transmit still blocks so a long print can still delay the blinking LED even if slightly. DMA which is covered in the next will help address this possible issue. 
+Using HAL_UART_Receive_IT receives the key inputs in the background. Unlike the polling version when waiting for a command it doesn't block the cpu. Instead it is running in the background waiting for a command. Due to this the main loop can keep on running which is why the LED can keep on blinking even when receiving a new command. HAL_UART_Transmit still blocks so a long print can still delay the blinking LED even if slightly. DMA which is covered in the next will help address this possible issue. 
 
 
