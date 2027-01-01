@@ -10,7 +10,7 @@ This project made use of the STM32 HAL library to build a single-key command con
 
 ## What it does
 
-First, the menu is printed once at startup with the LED also starting to blink automatically. Afterwards, HAL_UART_Receive_IT stays listening in the background for the next command. The received key then sets a flag with the main loop running the matching command. The LED in turn blinks every 500 ms without waiting for an input :
+First, the menu is printed once at startup with the LED also starting to blink automatically. Afterwards, HAL_UART_Receive_IT stays listening in the background for the next command. The received key then sets a flag with the main loop running the matching command. The LED in turn blinks every 500 ms without waiting for an input 
 
 | Key | Action |
 |-----|--------|
@@ -44,7 +44,8 @@ Unknown command, press h
 - HAL_UART_Receive_IT starts listening for one byte in the background without blocking the program
 - It can only listen to one byte at a time so the callback is necessary in order to call it again to listen for the next key
 - HAL_UART_RxCpltCallback is then called by HAL once a byte arrives. This in turn sets the flag and restarts the cycle of listening for a new command
-- rx_byte holds the received key and rx flag tells the main loop once a new key has arrived
+- rx_byte holds the received key and rx_flag tells the main loop once a new key has arrived
+- rx_byte and rx_flag must both be volatile because they are both shared and accessed by the interrupt and main loop
 
 ## Comparison to Polling mode
 
