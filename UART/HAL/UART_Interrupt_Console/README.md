@@ -10,7 +10,7 @@ This project made use of the STM32 HAL library to build a single-key command con
 
 ## What it does
 
-First, the menu is printed once at startup. Afterwards, the main loop prints a prompt and waits for one single key input with HAL_UART_Receive. The input is echoed back and a switch statement runs the matching command:
+First, the menu is printed once at startup with the LED also starting to blink automatically. Afterwards, HAL_UART_Receive_IT stays listening in the background for the next command. The received key then sets a flag with the main loop running the matching command. The LED in turn blinks every 500 ms without waiting for an input :
 
 | Key | Action |
 |-----|--------|
@@ -41,12 +41,12 @@ Unknown command, press h
 
 ## Key Concepts
 
-- Blocking transmit and receive with HAL_UART_Transmit and HAL_UART_Receive using HAL_MAX_DELAY
-- Receiving a single byte into a uint8_t and comparing it against character literals in a switch
-- Converting numbers to text with snprintf before sending, since UART only carries bytes
-- A static variable keeps the key counter between function calls
+- HAL_UART_Receive_IT starts listening for one byte in the background without blocking the program
+- It can only listen to one byte at a time so the callback is necessary in order to call it again to listen for the next key
+- HAL_UART_RxCpltCallback is then called by HAL once a byte arrives. This in turn sets the flag and restarts the cycle of listening for a new command
+- rx_byte holds the received key and rx flag tells the main loop once a new key has arrived
 
-## Comparison to Interrupt mode
+## Comparison to Polling mode
 
 Using HAL_MAX_DELAY in HAL_UART_Receive blocks the CPU until a key is received, so nothing else can run while the console waits. 
 An interrupt-driven version it would receive the keys in the background with HAL_UART_Receive_IT and 
