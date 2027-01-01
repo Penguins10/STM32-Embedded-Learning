@@ -48,7 +48,7 @@ Unknown command, press h
 
 ## Comparison to Polling mode
 
-Using HAL_MAX_DELAY in HAL_UART_Receive blocks the CPU until a key is received, so nothing else can run while the console waits. 
+Using HAL_UART_Receive_IT receives the key inputs in the background. Unlike the polling version when waiting for a command it doesnt block the cpu. Instead it is running in the background waiting for a command. Due to this the main loop can keep on running which is why the LED can keep on blinking even when receiving a new command.
 An interrupt-driven version it would receive the keys in the background with HAL_UART_Receive_IT and 
 leave the main loop free for other tasks such as tasks blinking an LED or sending periodic status messages. 
 
