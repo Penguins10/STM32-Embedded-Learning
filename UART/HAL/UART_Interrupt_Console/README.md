@@ -1,6 +1,6 @@
 # UART_Interrupt_Console
 
-This project made use of the STM32 HAL library to build a single-key command console over UART. It uses interrupts: the CPU keeps the LED blinking until the user presses a specific key to pause it or to continue
+This project made use of the STM32 HAL library to build a single-key command console over UART. It uses interrupts: the CPU keeps the LED blinking until the user presses a specific key to pause it or to continue.
 
 ## Hardware
 
@@ -50,6 +50,6 @@ Unknown command, press h for menu options
 
 ## Comparison to Polling mode
 
-Using HAL_UART_Receive_IT receives the key inputs in the background. Unlike the polling version when waiting for a command it does'nt block the cpu. Instead it is running in the background waiting for a command. Due to this the main loop can keep on running which is why the LED can keep on blinking even when receiving a new command.HAL_UART_Transmit still blocks so a long print can still delay the blinking LED even if slightly. This will be attempted to be solved by using the following chapter which the main concept is DMA. 
+Using HAL_UART_Receive_IT receives the key inputs in the background. Unlike the polling version when waiting for a command it does'nt block the cpu. Instead it is running in the background waiting for a command. Due to this the main loop can keep on running which is why the LED can keep on blinking even when receiving a new command. HAL_UART_Transmit still blocks so a long print can still delay the blinking LED even if slightly. DMA which is covered in the next will help address this possible issue. 
 
 
